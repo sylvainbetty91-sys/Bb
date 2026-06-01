@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bon Fèt Manman — Avril Angelina 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --rose:#c2185b; --pink:#f06292; --gold:#c9a84c; --dark:#0a0005; --text:#fff0f5; --muted:#d4a0b0; --soft:#ff80ab; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--dark); color:var(--text); font-family:'Cormorant Garamond',serif; overflow-x:hidden; }
+
+  #splash { position:fixed; inset:0; background:linear-gradient(135deg,#0a0005,#1a0010,#0a0005); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2rem; transition:opacity 1.2s ease,visibility 1.2s ease; }
+  #splash.hide { opacity:0; visibility:hidden; pointer-events:none; }
+  .splash-icon { font-size:3.5rem; animation:heartbeat 1.8s ease-in-out infinite; }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)}50%{transform:scale(1.15)} }
+  .splash-title { font-family:'Cinzel Decorative',serif; font-size:clamp(1rem,4vw,1.5rem); color:var(--gold); letter-spacing:0.2em; text-align:center; padding:0 2rem; }
+  .splash-sub { font-style:italic; color:var(--muted); font-size:0.9rem; letter-spacing:0.2em; text-align:center; }
+  .btn-enter { background:transparent; border:1px solid var(--gold); color:var(--gold); padding:1rem 3rem; font-family:'Cinzel Decorative',serif; font-size:0.82rem; letter-spacing:0.2em; cursor:pointer; transition:all 0.3s; animation:glowPulse 2s ease-in-out infinite; }
+  .btn-enter:hover { background:var(--rose); border-color:var(--pink); color:#fff; }
+  @keyframes glowPulse { 0%,100%{box-shadow:0 0 10px rgba(201,168,76,0.3)}50%{box-shadow:0 0 30px rgba(201,168,76,0.7)} }
+
+  #bg-video { position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0.22; pointer-events:none; }
+  .bg-overlay { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at center,rgba(10,0,5,0.2) 0%,rgba(10,0,5,0.82) 100%); }
+
+  #particles { position:fixed; inset:0; pointer-events:none; z-index:1; }
+  .particle { position:absolute; border-radius:50%; animation:floatUp linear infinite; opacity:0; }
+  @keyframes floatUp { 0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:0.7}90%{opacity:0.3}100%{transform:translateY(-10vh) scale(1.5);opacity:0} }
+
+  .confetti { position:fixed; top:-10px; pointer-events:none; z-index:999; animation:confettiFall linear forwards; }
+  @keyframes confettiFall { 0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+  #hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; text-align:center; padding:2rem; z-index:2; }
+  .hero-eyebrow { font-style:italic; font-size:0.9rem; color:var(--muted); letter-spacing:0.35em; text-transform:uppercase; opacity:0; animation:fadeIn 2s ease forwards; animation-delay:0.2s; }
+  .hero-line { width:180px; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); margin:1rem auto; opacity:0; animation:fadeIn 2s ease forwards; animation-delay:0.5s; }
+  .hero-title { font-family:'Cinzel Decorative',serif; font-size:clamp(1.2rem,4.5vw,2.8rem); font-weight:900; background:linear-gradient(135deg,var(--pink),var(--gold),var(--soft),var(--gold)); background-size:300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer 4s linear infinite,fadeSlideUp 1.2s ease forwards; opacity:0; animation-delay:0.8s,0.8s; line-height:1.35; margin:0.5rem 0; }
+  .hero-sub { font-style:italic; font-size:clamp(1rem,2.5vw,1.4rem); color:var(--soft); letter-spacing:0.1em; opacity:0; animation:fadeSlideUp 1.2s ease forwards; animation-delay:1.3s; margin-top:0.5rem; }
+  @keyframes shimmer { 0%{background-position:0% 50%}100%{background-position:300% 50%} }
+  @keyframes fadeSlideUp { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+  .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); color:var(--muted); font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; animation:bounce 2.5s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)} }
+
+  section { position:relative; z-index:2; padding:5rem 2rem; max-width:760px; margin:0 auto; }
+  .section-label { font-size:0.7rem; letter-spacing:0.45em; color:var(--pink); text-transform:uppercase; margin-bottom:1rem; }
+  .divider { display:flex; align-items:center; gap:1rem; margin:1rem 0 3rem; }
+  .divider-line { flex:1; height:1px; background:linear-gradient(to right,transparent,var(--rose)); }
+  .divider-line.r { background:linear-gradient(to left,transparent,var(--rose)); }
+  .divider-icon { color:var(--pink); font-size:1rem; }
+
+  .msg-block { border-left:2px solid var(--rose); padding-left:2rem; }
+  .msg-text { font-size:clamp(1.05rem,2.5vw,1.28rem); line-height:2; color:var(--text); font-weight:300; }
+  .msg-text span { color:var(--soft); font-style:normal; font-weight:500; }
+  .signature { margin-top:2rem; font-style:italic; font-size:0.95rem; color:var(--gold); text-align:right; }
+
+  #music-section { text-align:center; }
+  .music-player { background:rgba(10,0,5,0.7); border:1px solid #3a1020; padding:2rem; max-width:460px; margin:2rem auto; }
+  .music-title { font-family:'Cinzel Decorative',serif; font-size:0.85rem; color:var(--gold); margin-bottom:0.5rem; letter-spacing:0.15em; }
+  .music-note { font-size:0.85rem; color:var(--muted); font-style:italic; margin-bottom:1.5rem; }
+  .btn-music { background:var(--rose); border:none; color:var(--text); width:100%; padding:0.9rem; font-family:'Cinzel Decorative',serif; font-size:0.75rem; letter-spacing:0.1em; cursor:pointer; transition:background 0.3s; }
+  .btn-music:hover { background:var(--pink); }
+
+  #gift-section { text-align:center; }
+  .gift-box { width:130px; height:130px; background:linear-gradient(135deg,var(--rose),#6a0030); border:2px solid var(--gold); position:relative; cursor:pointer; transition:transform 0.3s; margin:2rem auto 0; animation:glow 2.5s ease-in-out infinite; }
+  .gift-box:hover { transform:scale(1.07); }
+  @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(240,98,146,0.3)}50%{box-shadow:0 0 55px rgba(240,98,146,0.7)} }
+  .gift-ribbon-h { position:absolute; top:50%; left:0; right:0; height:3px; background:var(--gold); transform:translateY(-50%); }
+  .gift-ribbon-v { position:absolute; left:50%; top:0; bottom:0; width:3px; background:var(--gold); transform:translateX(-50%); }
+  .gift-bow { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:2rem; }
+  .gift-label { font-size:0.85rem; color:var(--muted); letter-spacing:0.2em; margin-top:0.8rem; font-style:italic; }
+
+  #gift-reveal { display:none; margin:2rem auto 0; max-width:580px; text-align:left; border-left:2px solid var(--rose); padding-left:1.8rem; }
+  .reveal-msg { font-size:clamp(1.05rem,2.5vw,1.25rem); line-height:2; color:var(--text); font-weight:300; font-style:italic; }
+  .reveal-msg span { color:var(--soft); font-style:normal; font-weight:500; }
+
+  #pw-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.93); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(10px); }
+  #pw-overlay.active { display:flex; }
+  .pw-box { background:linear-gradient(135deg,#180010,#0d0018); border:1px solid var(--gold); padding:2.5rem 2rem; text-align:center; max-width:430px; width:92%; position:relative; overflow:hidden; animation:fadeSlideUp 0.5s ease; }
+  .pw-watermark { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Cinzel Decorative',serif; font-size:clamp(1.5rem,6vw,2.8rem); font-weight:900; color:rgba(240,98,146,0.06); pointer-events:none; z-index:0; transform:rotate(-15deg); text-align:center; padding:1rem; }
+  .pw-box > *:not(.pw-watermark) { position:relative; z-index:1; }
+  .pw-title { font-family:'Cinzel Decorative',serif; font-size:0.95rem; color:var(--gold); margin-bottom:0.4rem; letter-spacing:0.15em; }
+  .pw-hint { font-size:0.85rem; color:var(--muted); font-style:italic; margin-bottom:1.5rem; line-height:1.7; }
+  .pw-msg { background:rgba(194,24,91,0.08); border-left:2px solid var(--rose); padding:1.2rem 1.3rem; margin-bottom:1.8rem; font-size:clamp(0.88rem,2vw,0.98rem); color:var(--text); font-style:italic; line-height:1.9; text-align:left; }
+  .pw-msg span { color:var(--soft); font-style:normal; font-weight:600; }
+  .pw-input { width:100%; background:rgba(255,255,255,0.04); border:none; border-bottom:1px solid var(--rose); color:var(--text); padding:0.8rem 1rem; font-family:'Cormorant Garamond',serif; font-size:1.1rem; text-align:center; outline:none; letter-spacing:0.1em; margin-bottom:1rem; }
+  .pw-error { color:var(--soft); font-size:0.8rem; font-style:italic; min-height:1.2rem; margin-bottom:0.5rem; }
+  .pw-btn { background:var(--rose); border:none; color:var(--text); width:100%; padding:0.9rem; font-family:'Cinzel Decorative',serif; font-size:0.78rem; letter-spacing:0.15em; cursor:pointer; transition:background 0.3s; }
+  .pw-btn:hover { background:var(--pink); }
+
+  footer { text-align:center; padding:3rem 2rem; color:var(--muted); font-size:0.75rem; letter-spacing:0.2em; border-top:1px solid #2a0015; position:relative; z-index:2; }
+  .reveal { opacity:0; transform:translateY(35px); transition:opacity 0.9s ease,transform 0.9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-icon">🌹</div>
+  <p class="splash-title">Yon sipriz pou ou, Manman...</p>
+  <p class="splash-sub">De la part de pitit gason ou ki renmen ou</p>
+  <button class="btn-enter" onclick="enterSite()">✦ Antre ✦</button>
+</div>
+
+<img id="bg-photo" src="https://files.catbox.moe/2o5664.jpeg" style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.22;pointer-events:none;filter:grayscale(20%)">
+<div class="bg-overlay"></div>
+<div id="particles"></div>
+
+<div id="hero">
+  <p class="hero-eyebrow">— De la part de pitit gason ou —</p>
+  <div class="hero-line"></div>
+  <h1 class="hero-title">🌹 Bon Fèt Manman 🌹</h1>
+  <p class="hero-sub">Avril Angelina — Manman mwen, Rèn mwen</p>
+  <div class="scroll-hint">↓ scroll ↓</div>
+</div>
+
+<section>
+  <div class="reveal">
+    <p class="section-label">— un message du coeur —</p>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">🌹</span>
+      <div class="divider-line r"></div>
+    </div>
+    <div class="msg-block">
+      <p class="msg-text">
+        <span>Avril Angelina...</span><br><br>
+        Ou se yon eroyin. Yon fanm vanyan ki pa janm kase devan difikilte lavi. Yon rèn. Yon prennsès.<br><br>
+        Mwen pa wè kijan ki mo pou m itilize pou m di w jan m renmen w...<br><br>
+        Paske renmen w se pi bèl bagay ki te rive m nan lavi sa a. Depi m te timoun, men ou te toujou la — pou pwoteje m, pou gide m, pou ban m fòs lè m te fèb.<br><br>
+        <span>Ou se limyè mwen. Ou se rasin mwen.</span> San ou, mwen pa t ap la jodi a.<br><br>
+        Jodi a, pitit gason ou vle di w : <span>mèsi pou tout sakrifis ou fè pou nou.</span> Mèsi paske ou se ou. Ou merite tout bonè ki genyen sou tè sa a.<br><br>
+        <span>Mwen renmen w, Manman.</span> Pou tout tan.
+      </p>
+      <p class="signature">— Pitit gason ou ki renmen w 💖</p>
+    </div>
+  </div>
+</section>
+
+<section id="music-section">
+  <div class="reveal">
+    <p class="section-label">— la musique du soir —</p>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">🎵</span>
+      <div class="divider-line r"></div>
+    </div>
+    <div class="music-player">
+      <p class="music-title">🎵 Mizik pou Manman</p>
+      <p class="music-note">Yon chante espesyal pou ou, Avril Angelina</p>
+      <button class="btn-music" id="sound-btn" onclick="toggleSound()">
+        🔊 Mizik (klike pou koupe son an)
+      </button>
+      <audio id="audio-player" src="https://files.catbox.moe/qjk0as.mp4" loop preload="auto"></audio>
+    </div>
+  </div>
+</section>
+
+<section id="gift-section">
+  <div class="reveal">
+    <p class="section-label">— un cadeau pour toi —</p>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">🎁</span>
+      <div class="divider-line r"></div>
+    </div>
+    <div class="gift-box" onclick="openGiftBox()">
+      <div class="gift-bow">🎀</div>
+      <div class="gift-ribbon-h"></div>
+      <div class="gift-ribbon-v"></div>
+    </div>
+    <p class="gift-label">Klike pou ouvri kado ou a, Manman</p>
+    <div id="gift-reveal">
+      <p class="reveal-msg">
+        <span>Avril Angelina...</span><br><br>
+        Ou se rèn mwen. Ou se prennsès mwen. Ou se tout mwen.<br><br>
+        Depi mwen te tou piti, ou te toujou kanpe pou mwen. Nan moman kè kontan tankou nan moman lapenn, men ou te la.<br><br>
+        Pitit gason ou vle di w jodi a : <span>mèsi pou tout sa ou fè pou nou.</span> Mèsi paske ou egziste. Ou se pi bèl kado Bondye te ban mwen.<br><br>
+        <span>Mwen renmen w, Manman.</span> Pou tout tan. Pou tout lavi.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Fèt ak tout lanmou mwen — <strong style="color:var(--gold)">Pitit gason ou</strong></p>
+  <p style="margin-top:0.5rem">Bon Fèt Manman 🌹 Avril Angelina</p>
+</footer>
+
+<div id="pw-overlay">
+  <div class="pw-box">
+    <div class="pw-watermark">Manman</div>
+    <p class="pw-title">🌹 Yon kado espesyal</p>
+    <p class="pw-hint">Mete mo sekrè a pou ouvri kado ou a</p>
+    <div class="pw-msg">
+      Ou se yon <span>fanm vanyan</span>, yon rèn ki goumen chak jou ak lanmou ak diyite.<br><br>
+      Ou merite tout bonè ki sou tè sa a. <span>Mwen renmen w</span> plis pase ou ka imajine, Manman. Ou se fyète mwen, tout mwen.
+    </div>
+    <input class="pw-input" id="pw-input" type="text" placeholder="Mot de passe..." onkeydown="if(event.key==='Enter')checkPassword()">
+    <p class="pw-error" id="pw-error"></p>
+    <button class="pw-btn" onclick="checkPassword()">Ouvrir</button>
+  </div>
+</div>
+
+<script>
+  const GIFT_PASSWORD = "Manman";
+
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (7 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 9) + 's';
+    const s = (2 + Math.random() * 3) + 'px';
+    p.style.width = s; p.style.height = s;
+    p.style.background = ['#f06292','#ff80ab','#c2185b','#c9a84c'][Math.floor(Math.random()*4)];
+    pc.appendChild(p);
+  }
+
+  const emojis = ['🌹','💖','🎊','✨','💐','💫','❤️','👑'];
+  function launchConfetti() {
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.animationDuration = (3 + Math.random() * 4) + 's';
+        c.style.fontSize = (0.9 + Math.random() * 1.1) + 'rem';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 7000);
+      }, i * 90);
+    }
+  }
+
+  document.querySelectorAll('.reveal').forEach(r => {
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 }).observe(r);
+  });
+
+  let soundOn = true;
+  const audio = document.getElementById('audio-player');
+
+  function enterSite() {
+    audio.play().catch(() => {});
+    document.getElementById('splash').classList.add('hide');
+    launchConfetti();
+  }
+
+  function startAudio() {
+    audio.play().catch(() => {});
+    document.removeEventListener('click', startAudio);
+    document.removeEventListener('touchstart', startAudio);
+  }
+  document.addEventListener('click', startAudio);
+  document.addEventListener('touchstart', startAudio);
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    const btn = document.getElementById('sound-btn');
+    if (soundOn) {
+      audio.play().catch(() => {});
+      btn.textContent = '🔊  (klike pou koupe son an)';
+    } else {
+      audio.pause();
+      btn.textContent = '🔇 Son koupe — klike pou reouvri';
+    }
+  }
+
+  function openGiftBox() {
+    document.getElementById('pw-overlay').classList.add('active');
+    setTimeout(() => document.getElementById('pw-input').focus(), 100);
+  }
+
+  function checkPassword() {
+    const val = document.getElementById('pw-input').value.trim();
+    const err = document.getElementById('pw-error');
+    if (val.toLowerCase() === GIFT_PASSWORD.toLowerCase()) {
+      document.getElementById('pw-overlay').classList.remove('active');
+      document.getElementById('gift-reveal').style.display = 'block';
+      document.getElementById('pw-input').value = '';
+      launchConfetti();
+    } else {
+      err.textContent = '❌ Mot de passe incorrect...';
+      document.getElementById('pw-input').value = '';
+      setTimeout(() => err.textContent = '', 2500);
+    }
+  }
+
+  document.getElementById('pw-overlay').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+</script>
+</body>
+</html>
